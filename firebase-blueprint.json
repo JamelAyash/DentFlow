@@ -1,0 +1,253 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Authenticated staff profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "activeClinicId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["doctor", "receptionist"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "activeClinicId", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Clinic": {
+      "title": "Clinic",
+      "description": "Clinic root document (multi-clinic ready).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "city": { "type": "string" },
+        "phone": { "type": "string" },
+        "currency": { "type": "string", "enum": ["SYP"] },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "city", "currency", "memberUids", "createdAt", "updatedAt"]
+    },
+    "Patient": {
+      "title": "Patient",
+      "description": "Dental patient record with file number and archive flag.",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "fileNumber": { "type": "string" },
+        "archived": { "type": "boolean" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "age": { "type": "integer" },
+        "gender": { "type": "string", "enum": ["male", "female"] },
+        "allergies": { "type": "string" },
+        "medicalNotes": { "type": "string" },
+        "totalChargedSyp": { "type": "integer" },
+        "totalPaidSyp": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerId", "memberUids", "fullName", "phone", "age", "gender", "totalChargedSyp", "totalPaidSyp", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled patient visit.",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "appointmentDate": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "procedureType": { "type": "string" },
+        "status": { "type": "string", "enum": ["scheduled", "checked_in", "in_progress", "completed", "cancelled"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerId", "memberUids", "patientId", "patientName", "appointmentDate", "timeSlot", "procedureType", "status", "createdAt", "updatedAt"]
+    },
+    "DiagnosisRecord": {
+      "title": "Diagnosis Record",
+      "description": "Clinical diagnosis record separated from plans and executed treatments.",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "patientId": { "type": "string" },
+        "toothNumber": { "type": "string" },
+        "findings": { "type": "string" },
+        "notes": { "type": "string" },
+        "doctorUid": { "type": "string" },
+        "recordedDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerId", "memberUids", "patientId", "toothNumber", "findings", "doctorUid", "recordedDate", "createdAt", "updatedAt"]
+    },
+    "TreatmentPlan": {
+      "title": "Treatment Plan",
+      "description": "Proposed treatment plan (one active plan per patient).",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "patientId": { "type": "string" },
+        "title": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "items": { "type": "array" },
+        "doctorUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerId", "memberUids", "patientId", "title", "status", "items", "doctorUid", "createdAt", "updatedAt"]
+    },
+    "Treatment": {
+      "title": "Executed Treatment",
+      "description": "Completed clinical procedure with consumed supplies summary.",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "toothNumber": { "type": "string" },
+        "diagnosis": { "type": "string" },
+        "procedure": { "type": "string" },
+        "notes": { "type": "string" },
+        "consumedSummary": { "type": "string" },
+        "costSyp": { "type": "integer" },
+        "doctorUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerId", "memberUids", "patientId", "patientName", "toothNumber", "diagnosis", "procedure", "costSyp", "doctorUid", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Receipt strictly supporting Cash and Sham Cash.",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "amountSyp": { "type": "integer" },
+        "method": { "type": "string", "enum": ["cash", "sham_cash"] },
+        "referenceCode": { "type": "string" },
+        "notes": { "type": "string" },
+        "recordedByUid": { "type": "string" },
+        "recordedDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerId", "memberUids", "patientId", "patientName", "amountSyp", "method", "recordedByUid", "recordedDate", "createdAt", "updatedAt"]
+    },
+    "ClinicExpense": {
+      "title": "Clinic Expense",
+      "description": "Clinic expense tracking paid/unpaid amounts via cash or Sham Cash.",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["supplies", "lab", "utilities", "rent", "salaries", "maintenance", "other"] },
+        "amountSyp": { "type": "integer" },
+        "paymentStatus": { "type": "string", "enum": ["paid", "unpaid"] },
+        "method": { "type": "string", "enum": ["cash", "sham_cash"] },
+        "expenseDate": { "type": "string" },
+        "notes": { "type": "string" },
+        "recordedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerId", "memberUids", "title", "category", "amountSyp", "paymentStatus", "method", "expenseDate", "recordedByUid", "createdAt", "updatedAt"]
+    },
+    "MedicalAttachment": {
+      "title": "Medical Attachment",
+      "description": "Patient file/image metadata linked to tooth/visit/plan.",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "patientId": { "type": "string" },
+        "category": { "type": "string", "enum": ["xray", "before_after", "report", "document", "other"] },
+        "title": { "type": "string" },
+        "fileName": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "linkedTo": { "type": "string" },
+        "localUri": { "type": "string" },
+        "addedByName": { "type": "string" },
+        "addedDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerId", "memberUids", "patientId", "category", "title", "fileName", "addedByName", "addedDate", "createdAt", "updatedAt"]
+    },
+    "PatientAuditLog": {
+      "title": "Patient Audit Log",
+      "description": "Immutable patient file audit history.",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "patientId": { "type": "string" },
+        "action": { "type": "string", "enum": ["create", "update", "archive", "reactivate", "merge", "import", "export"] },
+        "actorName": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "details": { "type": "string" },
+        "timestampMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerId", "memberUids", "patientId", "action", "actorName", "actorUid", "details", "timestampMillis", "createdAt"]
+    },
+    "InventoryItem": {
+      "title": "Inventory Item",
+      "description": "Dental supply stock tracking item (v1 scope).",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["fillings", "sterilization", "anesthesia", "instruments", "consumables"] },
+        "quantity": { "type": "integer" },
+        "unit": { "type": "string" },
+        "minThreshold": { "type": "integer" },
+        "supplier": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerId", "memberUids", "name", "category", "quantity", "unit", "minThreshold", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "UserProfile" }, "description": "Staff user profile." },
+    "/clinics/{clinicId}": { "schema": { "$ref": "Clinic" }, "description": "Clinic root tenant." },
+    "/clinics/{clinicId}/staff/{memberUid}": { "schema": { "$ref": "StaffMember" }, "description": "Clinic staff roles." },
+    "/clinics/{clinicId}/patients/{patientId}": { "schema": { "$ref": "Patient" }, "description": "Patient records." },
+    "/clinics/{clinicId}/appointments/{appointmentId}": { "schema": { "$ref": "Appointment" }, "description": "Appointments." },
+    "/clinics/{clinicId}/diagnoses/{diagnosisId}": { "schema": { "$ref": "DiagnosisRecord" }, "description": "Diagnoses (Doctor write)." },
+    "/clinics/{clinicId}/treatment_plans/{planId}": { "schema": { "$ref": "TreatmentPlan" }, "description": "Treatment plans (Doctor write)." },
+    "/clinics/{clinicId}/treatments/{treatmentId}": { "schema": { "$ref": "Treatment" }, "description": "Executed treatments (Doctor write)." },
+    "/clinics/{clinicId}/payments/{paymentId}": { "schema": { "$ref": "Payment" }, "description": "Cash & Sham Cash receipts." },
+    "/clinics/{clinicId}/expenses/{expenseId}": { "schema": { "$ref": "ClinicExpense" }, "description": "Clinic expenses (Doctor write)." },
+    "/clinics/{clinicId}/attachments/{attachmentId}": { "schema": { "$ref": "MedicalAttachment" }, "description": "Patient file metadata." },
+    "/clinics/{clinicId}/patient_audit_logs/{logId}": { "schema": { "$ref": "PatientAuditLog" }, "description": "Immutable patient audit logs." },
+    "/clinics/{clinicId}/inventory/{itemId}": { "schema": { "$ref": "InventoryItem" }, "description": "Inventory items." }
+  }
+}

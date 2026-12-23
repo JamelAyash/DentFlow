@@ -1,0 +1,6 @@
+{
+  "name": "DentFlow",
+  "description": "نظام رقمي متكامل لإدارة عيادة أسنان في سوريا بقاعدة بيانات سحابية هجينة وعمل محلي عند انقطاع الإنترنت، مع صلاحيات الطبيبة والاستقبال ودعم الدفع نقداً وبشام كاش.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
