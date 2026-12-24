@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/config/app_config.dart';
 import 'core/i18n/app_strings.dart';
 import 'core/theme/dentflow_theme.dart';
 import 'firebase_options.dart';
@@ -29,7 +30,7 @@ Future<void> main() async {
   final cache = LocalCacheService(prefs);
   final db = FirebaseFirestore.instanceFor(
     app: Firebase.app(),
-    databaseId: DefaultFirebaseOptions.firestoreDatabaseId,
+    databaseId: AppConfig.firestoreDatabaseId,
   );
   final auth = FirebaseAuth.instance;
   final authService = AuthService(auth: auth);

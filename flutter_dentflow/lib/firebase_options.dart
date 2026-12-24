@@ -7,11 +7,6 @@ import 'package:flutter/foundation.dart'
 /// Recommended for production: run `flutterfire configure --project=gen-lang-client-0068880006`
 /// to regenerate this file with your exact platform keys, OR pass values via `--dart-define`.
 class DefaultFirebaseOptions {
-  static const String firestoreDatabaseId = String.fromEnvironment(
-    'FIRESTORE_DATABASE_ID',
-    defaultValue: 'ai-studio-android-4a98a5ca-75fb-47d6-96f9-d18223b62d62',
-  );
-
   static const String _projectId = String.fromEnvironment(
     'FIREBASE_PROJECT_ID',
     defaultValue: 'gen-lang-client-0068880006',

@@ -6,7 +6,7 @@ Complete native Flutter / Dart port of the **DentFlow** dental clinic management
 
 ## Setup & Verification Steps
 
-1. Make sure you have **Flutter 3.22+** installed:
+1. Make sure you have **Flutter 3.24+** installed:
    ```bash
    flutter --version
    ```
@@ -15,11 +15,11 @@ Complete native Flutter / Dart port of the **DentFlow** dental clinic management
    cd flutter_dentflow
    flutter pub get
    ```
-3. Generate platform runner folders (`android/`, `ios/`, etc.) if needed:
+3. Generate platform runner folders (`android/`, `ios/`, etc.) if needed (and if `flutter create .` generates a default `test/widget_test.dart` referencing `MyApp`, delete it so `flutter test` runs `test/dentflow_critical_test.dart` cleanly):
    ```bash
    flutter create . --org com.aistudio.dentflow --project-name dentflow
    ```
-4. Configure Firebase with the official FlutterFire CLI (replaces `lib/firebase_options.dart` with your real platform keys and downloads `google-services.json` / `GoogleService-Info.plist`):
+4. Configure Firebase with the official FlutterFire CLI (replaces `lib/firebase_options.dart` with your real platform keys and downloads `google-services.json` / `GoogleService-Info.plist`; `firestoreDatabaseId` lives safely in `lib/core/config/app_config.dart`):
    ```bash
    dart pub global activate flutterfire_cli
    flutterfire configure --project=gen-lang-client-0068880006
